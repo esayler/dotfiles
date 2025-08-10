@@ -1,0 +1,82 @@
+[init]
+	defaultBranch = main
+[user]
+	email = easayler@gmail.com
+	name = Eric Sayler
+
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[tag]
+	# treat dotted version numbers properly for sorting
+	sort = version:refname
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+	renames = true
+[push]
+	default = simple
+#        autoSetupRemote = true
+	followTags = true
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+
+[help]
+	autocorrect = prompt
+[commit]
+	verbose = true
+[rerere]
+	enabled = true
+	autoupdate = true
+[core]
+	editor = nvim
+	excludesfile = ~/.gitignore
+	# fsmonitor = true
+	# untrackedCache = true
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+
+# a matter of taste (uncomment if you dare)
+
+[merge]
+	# (just 'diff3' if git version < 2.3)
+	# conflictstyle = zdiff3 
+[pull]
+	# rebase = true
+
+[alias]
+    # Basic shortcuts
+	st = status
+	co = checkout
+	ci = commit
+	br = branch
+
+    # A pretty log output with graph and colors
+	lg = log --graph --pretty=format:'%C(yellow)%h%Creset - %C(cyan)%d%Creset %s %C(white)- %an, %ar%Creset'
+
+    # Amend the last commit without editing the commit message
+	amend = commit --amend --no-edit
+
+    # Show the last commit details
+	last = log -1 HEAD
+
+    # Unstage changes (move files from staged back to unstaged)
+	unstage = reset HEAD --
+
+    # Determine the type of an object (e.g., blob, tree, commit)
+	type = cat-file -t
+
+    # Display the contents of an object
+	dump = cat-file -p
+
+    # A history alias with a graph and concise commit details
+	hist = log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short
+
+    # Custom alias to search commit history for a string (using shell function)
+	find = "!f() { git log --all --pretty=format:'%H %ad %an %s' --date=short | grep \"$1\"; }; f"
